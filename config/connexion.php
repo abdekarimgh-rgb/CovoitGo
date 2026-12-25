@@ -1,11 +1,13 @@
 <?php
  
- $host = "127.0.0.1";
- $port = "3307";
- $dbname = "covoitgo";
+$env = parse_ini_file( __DIR__ . "../.env");
 
-$user = "dev";
- $pass = "dev_secret_123";
+ $host = $env["DB_HOST"];
+ $port = $env["DB_PORT"];
+ $dbname = $env["DB_NAME"];
+
+   $user = $env["DB_USER"];
+   $pass = $env["DB_PASSWORD"];
 
  try{
 

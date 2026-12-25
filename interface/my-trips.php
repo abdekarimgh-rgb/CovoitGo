@@ -82,7 +82,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
                   <span><?= htmlspecialchars($myTrips["departure_city"]) ?></span>
                   <span class="trip-arrow">→</span>
                   <span><?= htmlspecialchars($myTrips["arrival_city"]) ?></span>
-                  <span class="badge badge-available"><?= htmlspecialchars($myTrips["arrival_city"]) ?></span>
+                  <span class="badge badge-available"><?= htmlspecialchars($myTrips["status"]) ?></span>
                 </div>
                 <div class="trip-meta">
                   <span>📅 <?= htmlspecialchars($myTrips["trip_date"]) ?> à <?= htmlspecialchars($myTrips["trip_time"]) ?></span>

@@ -22,13 +22,16 @@ if(isset($_GET["id"])){
 }
 if($_SERVER["REQUEST_METHOD"] === "POST"){
 
-  $driver_id = $_SESSION["user_id"];
-  $departure = $_POST["departure"];
-  $arrival = $_POST["arrival"];
-  $date = $_POST["date"];
-  $time = $_POST["time"];
-  $price = $_POST["price"];
-  $seats = $_POST["seats"];
+  $driver_id = $_SESSION["user_id"] ?? "";
+  $departure = $_POST["departure"] ?? "";
+  $arrival = $_POST["arrival"] ?? "";
+  $date = $_POST["date"] ?? "";
+  $time = $_POST["time"] ?? "";
+  $price = $_POST["price"] ?? "";
+  $seats = $_POST["seats"] ?? "";
+
+
+  
 
   if(!isset($_GET["id"])){
     echo "insert";
@@ -64,7 +67,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $stmt->bind_param("ssssdiii", $departure, $arrival, $date, $time, $price, $seats, $_GET["id"], $driver_id);
     $stmt->execute();
 
-    header("location: my-trips.php?modification=successsssssss");
+    header("location: my-trips.php?modification=succes");
     exit;
   }
 }
