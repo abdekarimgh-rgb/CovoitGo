@@ -7,6 +7,8 @@ if(empty($_SESSION["user_id"])){
   exit;
 } 
 
+$trip = null;
+if(isset($_GET["id"])){
       $sqlget = "SELECT * FROM trips where id = ? and driver_id = ?";
 
       $trip_id = $_GET["id"];
@@ -16,8 +18,8 @@ if(empty($_SESSION["user_id"])){
       $stmt->execute();
       $result = $stmt->get_result();
       $trip = $result->fetch_assoc();
-      print_r($trip);
-
+      
+}
 if($_SERVER["REQUEST_METHOD"] === "POST"){
 
   $driver_id = $_SESSION["user_id"];
@@ -38,7 +40,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $stmt->bind_param("issssdi", $driver_id, $departure, $arrival, $date, $time, $price, $seats);
 
     if($stmt->execute()){
-      header("location: publish.php?success=1");
+      header("location: publish.php?succes=1");
       exit;
     }
     else{
@@ -59,10 +61,11 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         WHERE id = ? and driver_id = ?";
 
     $stmt = $conn->prepare($sqlmodifier);
-    $stmt->bind_param("ssssiiii", $departure, $arrival, $date, $time, $price, $seats, $_GET["id"], $driver_id);
+    $stmt->bind_param("ssssdiii", $departure, $arrival, $date, $time, $price, $seats, $_GET["id"], $driver_id);
     $stmt->execute();
 
-    header("location: my_trips.php?modification=succes");
+    header("location: my-trips.php?modification=successsssssss");
+    exit;
   }
 }
 
@@ -113,33 +116,33 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <div id="publish-alert" class="alert" style="display: block">Error: ajoute un trajet echue.</div>
             <?php endif; ?>
 
-        <form id="publish-form" action="publish.php?id=<?= $_GET["id"] ?>" method="POST">
+        <form id="publish-form" action="publish.php?<?= isset($_GET["id"])? "?id=". (int)$_GET["id"] : ""?>" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label for="pub-departure">Ville de départ</label>
-              <input type="text" id="pub-departure" name="departure" class="form-control" value="<?= $trip["departure_city"] ?>" placeholder="Ex : Rabat" required />
+              <input type="text" id="pub-departure" name="departure" class="form-control" value="<?= htmlspecialchars($trip["departure_city"]) ?>" placeholder="Ex : Rabat" required />
             </div>
             <div class="form-group">
               <label for="pub-arrival">Ville d'arrivée</label>
-              <input type="text" id="pub-arrival" name="arrival" class="form-control" value="<?= $trip["arrival_city"] ?>" placeholder="Ex : Casablanca" required />
+              <input type="text" id="pub-arrival" name="arrival" class="form-control" value="<?= htmlspecialchars($trip["arrival_city"]) ?>" placeholder="Ex : Casablanca" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="pub-date">Date de départ</label>
-              <input type="date" id="pub-date" name="date" class="form-control" value="<?= $trip['trip_date'] ?>" required />
+              <input type="date" id="pub-date" name="date" class="form-control" value="<?= htmlspecialchars($trip['trip_date']) ?>" required />
             </div>
             <div class="form-group">
               <label for="pub-time">Heure de départ</label>
-              <input type="time" id="pub-time" name="time" class="form-control" value="<?= $trip['trip_time'] ?>" required />
+              <input type="time" id="pub-time" name="time" class="form-control" value="<?= htmlspecialchars($trip['trip_time']) ?>" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="pub-price">Prix par place (DH)</label>
-              <input type="number" id="pub-price" name="price" class="form-control" min="10" value="<?= $trip['price'] ?>" placeholder="Ex : 45" required />
+              <input type="number" id="pub-price" name="price" class="form-control" min="10" value="<?= htmlspecialchars($trip['price']) ?>" placeholder="Ex : 45" required />
             </div>
             <div class="form-group">
               <label for="pub-seats">Nombre de places disponibles</label>
