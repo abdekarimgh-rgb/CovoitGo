@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon profil — CovoitGo</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.php" class="logo">🚗 Covoit<span>Go</span></a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.php">Accueil</a></li>
+        <li><a href="trips.php">Trajets</a></li>
+        <li><a href="publish.php">Publier</a></li>
+        <li><a href="my-trips.php">Mes trajets</a></li>
+        <li><a href="reservations.php">Réservations</a></li>
+        <li><a href="profile.html" class="active">Profil</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Mon profil</h1>
+      <p>Mettez à jour vos informations personnelles et vos préférences.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="form-container-wide">
+      <div class="card">
+        <div class="trip-driver" style="margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid var(--border);">
+          <div class="avatar avatar-lg">YB</div>
+          <div>
+            <h2 style="font-size:1.3rem;">Youssef Benali</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Membre depuis 2026 · Conducteur &amp; Passager</p>
+          </div>
+        </div>
+
+        <div id="profile-alert" class="alert"></div>
+
+        <form id="profile-form" action="#" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prof-name">Nom complet</label>
+              <input type="text" id="prof-name" name="name" class="form-control" value="Youssef Benali" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-email">Adresse e-mail</label>
+              <input type="email" id="prof-email" name="email" class="form-control" value="youssef.benali@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prof-phone">Téléphone</label>
+              <input type="tel" id="prof-phone" name="phone" class="form-control" value="06 12 34 56 78" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-city">Ville</label>
+              <input type="text" id="prof-city" name="city" class="form-control" value="Casablanca" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-role">Rôle par défaut</label>
+            <select id="prof-role" name="role" class="form-control">
+              <option value="driver" selected>Conducteur</option>
+              <option value="passenger">Passager</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-bio">À propos de moi</label>
+            <textarea id="prof-bio" name="bio" class="form-control">Conducteur ponctuel et convivial. Je fais souvent l'aller-retour entre Rabat et Casablanca.</textarea>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+            <a href="login.php" class="btn btn-danger">Se déconnecter</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 CovoitGo. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
