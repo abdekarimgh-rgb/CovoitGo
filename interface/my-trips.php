@@ -55,7 +55,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <li><a href="publish.php">Publier</a></li>
         <li><a href="my-trips.php" class="active">Mes trajets</a></li>
         <li><a href="reservations.php">Réservations</a></li>
-        <li><a href="profile.html">Profil</a></li>
+        <li><a href="profile.php">Profil</a></li>
       </ul>
     </div>
   </header>

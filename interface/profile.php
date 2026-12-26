@@ -1,3 +1,33 @@
+<?php
+
+  session_start();
+  if(!isset($_SESSION["user_id"])){
+    header("LOcation: login.php");
+    exit;
+  }
+  require_once "../config/connexion.php";
+  $sql = "SELECT * FROM users WHERE id = ?";
+
+  $user_id = (int)$_SESSION["user_id"];
+  $stmt = $conn->prepare($sql);
+  $stmt->bind_param("i", $user_id);
+  $stmt->execute();
+  $Result = $stmt->get_result();
+  $infoUser = $Result->fetch_assoc();
+
+
+  if($_SERVER["REQUEST_METHOD"] === "POST"){
+    $name = $_POST["name"];
+    $email = $_POST["email"];
+
+    $sql = "UPDATE users SET name = ?, email = ? where id = ?; ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ssi", $name, $email, $user_id);
+    $stmt->execute();
+  }
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -17,7 +47,7 @@
         <li><a href="publish.php">Publier</a></li>
         <li><a href="my-trips.php">Mes trajets</a></li>
         <li><a href="reservations.php">Réservations</a></li>
-        <li><a href="profile.html" class="active">Profil</a></li>
+        <li><a href="profile.php" class="active">Profil</a></li>
       </ul>
     </div>
   </header>
@@ -42,26 +72,15 @@
 
         <div id="profile-alert" class="alert"></div>
 
-        <form id="profile-form" action="#" method="POST">
+        <form id="profile-form" action="profile.php" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label for="prof-name">Nom complet</label>
-              <input type="text" id="prof-name" name="name" class="form-control" value="Youssef Benali" required />
+              <input type="text" id="prof-name" name="name" class="form-control" value="<?= htmlspecialchars($infoUser["name"])?>" required />
             </div>
             <div class="form-group">
               <label for="prof-email">Adresse e-mail</label>
-              <input type="email" id="prof-email" name="email" class="form-control" value="youssef.benali@email.com" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="prof-phone">Téléphone</label>
-              <input type="tel" id="prof-phone" name="phone" class="form-control" value="06 12 34 56 78" required />
-            </div>
-            <div class="form-group">
-              <label for="prof-city">Ville</label>
-              <input type="text" id="prof-city" name="city" class="form-control" value="Casablanca" required />
+              <input type="email" id="prof-email" name="email" class="form-control" value="<?= htmlspecialchars($infoUser["email"]) ?>" required />
             </div>
           </div>
 
@@ -73,14 +92,9 @@
             </select>
           </div>
 
-          <div class="form-group">
-            <label for="prof-bio">À propos de moi</label>
-            <textarea id="prof-bio" name="bio" class="form-control">Conducteur ponctuel et convivial. Je fais souvent l'aller-retour entre Rabat et Casablanca.</textarea>
-          </div>
-
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
-            <a href="login.php" class="btn btn-danger">Se déconnecter</a>
+            <button type="submit" class="btn btn-primary" onclick="return confirm('Voulez-vous enregestrer les modification?')">Enregistrer les modifications</button>
+            <a href="login.php" class="btn btn-danger" onclick="return confirm('Voulez-vous ce déconnecter?')">Se déconnecter</a>
           </div>
         </form>
       </div>
@@ -93,6 +107,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <!-- <script src="js/main.js"></script> -->
 </body>
 </html>

@@ -4,11 +4,20 @@ require_once "../config/connexion.php";
 session_start();
 $id = $_GET["id"] ?? 0;
 echo $id;
-$spl = "SELECT users.name, trips.driver_id, trips.id, trips.departure_city, trips.arrival_city, trips.trip_date, trips.trip_time, trips.price, available_seats, trips.status
-          FROM trips 
-          INNER JOIN users 
-          on driver_id = users.id
-          WHERE trips.id = ?;";
+$spl ="SELECT drivers.name AS driver_name,
+        trips.driver_id,
+        trips.id,
+        trips.available_seats,
+        trips.departure_city,
+        trips.arrival_city,
+        trips.trip_date,
+        trips.trip_time,
+        trips.status,
+        trips.price
+        FROM trips
+        INNER JOIN users AS drivers
+            ON trips.driver_id = drivers.id
+        WHERE trips.id = ?";
 
 $stmt = $conn->prepare($spl);
 $stmt->bind_param("i", $id);
@@ -21,6 +30,8 @@ if(!$trip){
   die("Trajet introvable.");
 }
 
+
+//partie reservations;
 $user_id = $_SESSION["user_id"];
 
 echo $user_id . "userid";
@@ -65,7 +76,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <li><a href="publish.php">Publier</a></li>
         <li><a href="my-trips.php">Mes trajets</a></li>
         <li><a href="reservations.php">Réservations</a></li>
-        <li><a href="profile.html">Profil</a></li>
+        <li><a href="profile.php">Profil</a></li>
       </ul>
     </div>
   </header>
@@ -84,17 +95,17 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
           <!-- Partie gauche : Informations du trajet -->
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-              <h2 style="font-size:1.6rem;"><?= $trip["departure_city"] ?> <span class="trip-arrow">→</span> <?= $trip["arrival_city"] ?> </h2>
-              <span class="badge badge-available"><?= $trip["status"] ?></span>
+              <h2 style="font-size:1.6rem;"><?= htmlspecialchars($trip["departure_city"]) ?> <span class="trip-arrow">→</span> <?= htmlspecialchars($trip["arrival_city"]) ?> </h2>
+              <span class="badge badge-available"><?= htmlspecialchars($trip["status"]) ?></span>
             </div>
 
             <h3>Informations du trajet</h3>
             <ul class="detail-list">
-              <li><span>Date de départ</span><strong><?= $trip["trip_date"] ?></strong></li>
-              <li><span>Heure de départ</span><strong><?= $trip["trip_time"] ?></strong></li>
-              <li><span>Places disponibles</span><strong><?= $trip["available_seats"] ?></strong></li>
+              <li><span>Date de départ</span><strong><?= htmlspecialchars($trip["trip_date"]) ?></strong></li>
+              <li><span>Heure de départ</span><strong><?= htmlspecialchars($trip["trip_time"]) ?></strong></li>
+              <li><span>Places disponibles</span><strong><?= htmlspecialchars($trip["available_seats"]) ?></strong></li>
               <li><span>Véhicule</span><strong>Dacia Logan 2022 - Blanche</strong></li>
-              <li><span>Prix par passager</span><strong style="color:var(--primary-dark);"><?= $trip["price"] ?> DH</strong></li>
+              <li><span>Prix par passager</span><strong style="color:var(--primary-dark);"><?= htmlspecialchars($trip["price"]) ?> DH</strong></li>
             </ul>
           </div>
 
@@ -105,7 +116,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
               <div class="trip-driver" style="margin-top:14px;">
                 <div class="avatar avatar-lg"></div>
                 <div>
-                  <strong style="font-size:1.05rem;"><?= $trip["name"] ?></strong>
+                  <strong style="font-size:1.05rem;"><?= htmlspecialchars($trip["driver_name"]) ?></strong>
                   <div style="color:var(--text-muted); font-size:0.9rem;">Note : ⭐ 4.8 / 5</div>
                 </div>
               </div>
@@ -122,7 +133,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
                 </div>
                 <?php if($user_id !== $trip['driver_id']): ?>
                 <button type="submit" class="btn btn-primary btn-block">
-                  Réserver (<?= $trip["price"] ?> DH / place)
+                  Réserver (<?= htmlspecialchars($trip["price"]) ?> DH / place)
                 </button>
                 <?php endif ?>
               </form>

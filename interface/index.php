@@ -51,7 +51,7 @@ require_once "../config/connexion.php";
         <li><a href="publish.php">Publier</a></li>
         <li><a href="my-trips.php">Mes trajets</a></li>
         <li><a href="reservations.php">Réservations</a></li>
-        <li><a href="profile.html">Profil</a></li>
+        <li><a href="profile.php">Profil</a></li>
       </ul>
       <div class="nav-actions">
         <?php if(!empty($_SESSION["user_id"])): ?>
@@ -106,20 +106,20 @@ require_once "../config/connexion.php";
                   <span><?= htmlspecialchars($trips["departure_city"]) ?></span>
                   <span class="trip-arrow">→</span>
                   <span><?= htmlspecialchars($trips["arrival_city"]) ?></span>
-                  <span class="badge badge-available"><?= $trips["status"] ?></span>
+                  <span class="badge badge-available"><?= htmlspecialchars($trips["status"]) ?></span>
                 </div>
                 <div class="trip-meta">
-                  <span>📅 <?= $trips["trip_date"] ?> à <?=$trips["trip_time"] ?></span>
-                  <span>💺 <?= $trips["available_seats"] ?> place(s) disponible(s)</span>
+                  <span>📅 <?= htmlspecialchars($trips["trip_date"]) ?> à <?=htmlspecialchars($trips["trip_time"]) ?></span>
+                  <span>💺 <?= htmlspecialchars($trips["available_seats"]) ?> place(s) disponible(s)</span>
                 </div>
                 <div class="trip-driver">
                   <div class="avatar"></div>
-                  <span><?= $trips["name"] ?> · ⭐ 4.8</span>
+                  <span><?= htmlspecialchars($trips["name"]) ?> · ⭐ 4.8</span>
                 </div>
               </div>
               <div class="trip-side">
-                <div class="trip-price"><?=  $trips["price"]?> DH <span>/ place</span></div>
-                <a href="trip-details.php?id=<?=(int)$trips["id"] ?>" class="btn btn-primary btn-sm">Voir les détails</a>
+                <div class="trip-price"><?=  htmlspecialchars($trips["price"])?> DH <span>/ place</span></div>
+                <a href="trip-details.php?id=<?=htmlspecialchars((int)$trips["id"]) ?>" class="btn btn-primary btn-sm">Voir les détails</a>
               </div>
             </article>
             <?php endwhile; ?>
@@ -134,7 +134,7 @@ require_once "../config/connexion.php";
       <div class="footer-links">
         <a href="trips.php">Trajets</a>
         <a href="publish.php">Publier</a>
-        <a href="profile.html">Mon profil</a>
+        <a href="profile.php">Mon profil</a>
       </div>
     </div>
   </footer>

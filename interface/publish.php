@@ -94,7 +94,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <li><a href="publish.php" class="active">Publier</a></li>
         <li><a href="my-trips.php">Mes trajets</a></li>
         <li><a href="reservations.php">Réservations</a></li>
-        <li><a href="profile.html">Profil</a></li>
+        <li><a href="profile.php">Profil</a></li>
       </ul>
     </div>
   </header>
@@ -119,7 +119,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <div id="publish-alert" class="alert" style="display: block">Error: ajoute un trajet echue.</div>
             <?php endif; ?>
 
-        <form id="publish-form" action="publish.php?<?= isset($_GET["id"])? "?id=". (int)$_GET["id"] : ""?>" method="POST">
+        <form id="publish-form" action="publish.php?<?= isset($_GET["id"])? "?id=". htmlspecialchars((int)$_GET["id"]) : ""?>" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label for="pub-departure">Ville de départ</label>
@@ -149,14 +149,9 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
             </div>
             <div class="form-group">
               <label for="pub-seats">Nombre de places disponibles</label>
-              <input type="number" id="pub-seats" name="seats" class="form-control" min="1" max="8" value="<?= $trip['available_seats'] ?? 3 ?>" required />
+              <input type="number" id="pub-seats" name="seats" class="form-control" min="1" max="8" value="<?= htmlspecialchars($trip['available_seats'] )?? 3 ?>" required />
             </div>
           </div>
-
-          <!-- <div class="form-group">
-            <label for="pub-desc">Informations complémentaires</label>
-            <textarea id="pub-desc" name="description" class="form-control" placeholder="Point de rendez-vous, taille des bagages, pauses prévues..."></textarea>
-          </div> -->
 
           <button type="submit" class="btn btn-primary btn-block">Publier le trajet</button>
         </form>

@@ -8,7 +8,7 @@
 
   require_once "../config/connexion.php";
 
-  $sql = "SELECT users.name, trips.departure_city, trips.arrival_city, trips.price, reservations.reservation_date , reservations.id, reservations.status, reservations.seats_reserved 
+  $sql = "SELECT users.name, trips.departure_city, trips.arrival_city, trips.price, reservations.reservation_date , reservations.id, reservations.trip_id, reservations.status, reservations.seats_reserved 
   from reservations 
   inner join users 
   on user_id = users.id 
@@ -44,7 +44,7 @@
         <li><a href="publish.php">Publier</a></li>
         <li><a href="my-trips.php">Mes trajets</a></li>
         <li><a href="reservations.php" class="active">Réservations</a></li>
-        <li><a href="profile.html">Profil</a></li>
+        <li><a href="profile.php">Profil</a></li>
       </ul>
     </div>
   </header>
@@ -80,7 +80,7 @@
             <div class="trip-side">
               <div class="trip-price"><?= htmlspecialchars($reservations["price"]) ?> DH</div>
               <div style="display:flex; gap:8px;">
-                <a href="trip-details.php?id=<?= htmlspecialchars($reservations["id"]) ?>" class="btn btn-outline btn-sm">Détails</a>
+                <a href="trip-details.php?id=<?= htmlspecialchars($reservations["trip_id"]) ?>&Conducteur=<?= htmlspecialchars($reservations["name"]) ?>" class="btn btn-outline btn-sm">Détails</a>
                 <form action="cancel-reservation.php" method="POST" style="display:inline;">
                   <input type="hidden" name="reservation_id" value="101" />
                   <button type="submit" class="btn btn-danger btn-sm">Annuler</button>
