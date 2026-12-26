@@ -1,10 +1,10 @@
 <?php
 
 require_once "../config/connexion.php";
-
+session_start();
 $id = $_GET["id"] ?? 0;
-
-$spl = "SELECT users.name, trips.id, trips.departure_city, trips.arrival_city, trips.trip_date, trips.trip_time, trips.price, available_seats, trips.status
+echo $id;
+$spl = "SELECT users.name, trips.driver_id, trips.id, trips.departure_city, trips.arrival_city, trips.trip_date, trips.trip_time, trips.price, available_seats, trips.status
           FROM trips 
           INNER JOIN users 
           on driver_id = users.id
@@ -15,14 +15,34 @@ $stmt->bind_param("i", $id);
 $stmt->execute();
 
 $result = $stmt->get_result();
+$trip = $result->fetch_assoc();
 
-$trip = null;
-if($result->num_rows === 1){
-  $trip = $result->fetch_assoc();
+if(!$trip){
+  die("Trajet introvable.");
 }
-else{
-  echo "trajet introvable";
+
+$user_id = $_SESSION["user_id"];
+
+echo $user_id . "userid";
+echo $trip["driver_id"]. "driver";
+
+
+if($_SERVER["REQUEST_METHOD"] === "POST"){
+  $passager_id = $user_id;
+  $trip_id = $_POST["trip_id"];
+  $seats_reserved = $_POST['seats'];
+
+  $reservSql = "INSERT INTO reservations (user_id, trip_id, seats_reserved)
+  VALUES (?, ?, ?);";
+
+  $stmt = $conn->prepare($reservSql);
+  $stmt->bind_param("iii", $passager_id, $trip_id, $seats_reserved);
+  if(!$stmt->execute()){
+    die ("Error reservation" . $stmt->error);
+  }
+   echo "Reservation ajoutée avec succès !";
 }
+
 
 ?>
 
@@ -94,13 +114,13 @@ else{
             <div class="card">
               <h3>Réserver ce trajet</h3>
               <div id="booking-alert" class="alert" style="margin-top:12px;"></div>
-              <form id="booking-form" action="reserve.php" method="POST" style="margin-top:14px;">
-                <input type="hidden" name="trip_id" value="1" />
+              <form id="booking-form" action="trip-details.php?id=<?= htmlspecialchars($trip["id"]) ?>" method="POST" style="margin-top:14px;">
+                <input type="hidden" name="trip_id" value="<?= htmlspecialchars($trip["id"]) ?>" />
                 <div class="form-group">
                   <label for="booking-seats">Nombre de places</label>
-                  <input type="number" id="booking-seats" name="seats" class="form-control" min="1" max="3" value="1" required />
+                  <input type="number" id="booking-seats" name="seats" class="form-control" min="1" max="3" required />
                 </div>
-                <?php if(isset($_GET["name"])): ?>
+                <?php if($user_id !== $trip['driver_id']): ?>
                 <button type="submit" class="btn btn-primary btn-block">
                   Réserver (<?= $trip["price"] ?> DH / place)
                 </button>
