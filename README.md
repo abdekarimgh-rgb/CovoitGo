@@ -1,12 +1,12 @@
-#  CovoitGo – Application de covoiturage
+# 🚗 CovoitGo – Application de covoiturage
 
-##  Présentation du projet
+## Présentation du projet
 
 **CovoitGo** est une application web de covoiturage qui permet aux utilisateurs de publier des trajets, rechercher des destinations et réserver des places disponibles.
 
 L'objectif est de faciliter le partage des déplacements et de proposer une solution pratique pour organiser les trajets entre conducteurs et passagers.
 
-##  Fonctionnalités principales
+## Fonctionnalités principales
 
 - Inscription et connexion des utilisateurs.
 - Gestion des sessions utilisateurs.
@@ -15,34 +15,37 @@ L'objectif est de faciliter le partage des déplacements et de proposer une solu
 - Recherche et consultation des trajets disponibles.
 - Réservation de places.
 - Consultation des trajets publiés et des réservations.
+- Gestion du profil utilisateur.
 
-##  Technologies utilisées
+## Technologies utilisées
 
-| Technologie | Utilisation |
-|---|---|
-| HTML5 | Structure des pages |
-| CSS3 | Mise en forme et design |
-| PHP | Traitement côté serveur |
-| MySQL | Gestion de la base de données |
-| MySQLi | Connexion et interaction avec MySQL |
-| Docker | Environnement de développement |
-| Git & GitHub | Gestion du code source |
+| Technologie    | Utilisation                         |
+| -------------- | ----------------------------------- |
+| HTML5          | Structure des pages                 |
+| CSS3           | Mise en forme et design             |
+| PHP 8.5        | Traitement côté serveur             |
+| MySQL 8.4      | Gestion de la base de données       |
+| MySQLi         | Connexion et interaction avec MySQL |
+| Docker         | Conteneurisation de l'environnement |
+| Docker Compose | Orchestration des services          |
+| Apache         | Serveur web                         |
+| Git & GitHub   | Gestion du code source              |
 
-##  Diagrammes
+## Diagrammes
 
-### Diagramme de cas d'utilisation
+### Diagramme de cas d'utilisation (Use Case)
 
 Ce diagramme présente les différents acteurs de l'application et les fonctionnalités auxquelles ils peuvent accéder.
 
-![Use Case Diagram](diagrams/UML.png)
+
 
 ### Diagramme Entité-Association (ERD)
 
 Ce diagramme représente la structure de la base de données, les tables, leurs attributs et les relations entre elles.
 
-![ERD](diagrams/ERD.png)
 
-##  Structure de la base de données
+
+## Structure de la base de données
 
 La base de données s'appelle `covoitgo`.
 
@@ -51,13 +54,12 @@ Elle contient les tables suivantes :
 - **users** : informations des utilisateurs.
 - **trips** : informations des trajets publiés.
 - **reservations** : gestion des réservations.
-- **avis** : évaluations et commentaires des utilisateurs (si cette table est intégrée au schéma final).
 
-##  Installation et lancement avec Docker Compose
+## Installation et lancement avec Docker Compose
 
 ### Prérequis
 
-- Docker Desktop ou Docker Engine.
+- Docker Engine ou Docker Desktop.
 - Docker Compose.
 - Git.
 
@@ -68,80 +70,91 @@ git clone URL_DU_REPOSITORY
 cd CovoitGo
 ```
 
-### 2. Lancer les conteneurs
+### 2. Configurer les variables d'environnement
 
-```bash
-docker compose up -d
+Créer un fichier `.env` à la racine du projet :
+
+```env
+DB_HOST=db
+DB_PORT=3306
+DB_NAME=covoitgo
+DB_USER=dev
+DB_PASSWORD=your_password
+MYSQL_ROOT_PASSWORD=your_root_password
 ```
 
-### 3. Vérifier les conteneurs
+Remplacer les mots de passe par vos propres valeurs.
+
+### 3. Construire et démarrer les conteneurs
+
+```bash
+docker compose up -d --build
+```
+
+### 4. Vérifier les conteneurs
 
 ```bash
 docker compose ps
 ```
-
-### 4. Initialiser la base de données
-
-Importer les scripts SQL dans MySQL dans cet ordre :
-
-1. `database/schema.sql`
-2. `database/seed.sql`
-
-Le fichier `queries.sql` contient des requêtes SQL pour tester et exploiter les données.
-
-**Remarque :** si les scripts SQL sont déjà exécutés automatiquement par Docker Compose, cette étape n'est pas nécessaire.
 
 ### 5. Accéder à l'application
 
 Ouvrir dans le navigateur :
 
 ```text
-http://localhost:PORT
+http://localhost:8080
 ```
 
-Remplacer `PORT` par le port configuré dans `docker-compose.yml`.
+### 6. Arrêter les conteneurs
 
-## 🔐 Comptes de test
+```bash
+docker compose down
+```
+
+Cette commande arrête et supprime les conteneurs tout en conservant les données MySQL stockées dans le volume Docker.
+
+## Comptes de test
 
 Les comptes suivants permettent de tester les fonctionnalités de l'application.
 
-| Rôle | Email | Mot de passe |
-|---|---|---|
-| user | [Email de test] | [Mot de passe] |
+| Rôle        | Email           | Mot de passe   |
+| ----------- | --------------- | -------------- |
+| Utilisateur | [Email de test] | [Mot de passe] |
 
-*Remplacer ces informations par les comptes réellement créés dans `seed.sql`.*
+*Remplacer ces informations par les comptes réellement créés dans la base de données.*
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```text
 CovoitGo/
-├── config
-│   └── connexion.php
-├── database
-│   └── base.sql
-├── diagrams
-│   ├── ERD.png
-│   └── UML.png
+├── config/
+│   └── connexion.php
+├── database/
+│   └── base.sql
+├── diagrams/
+│   ├── ERD.png
+│   └── UML.png
+├── interface/
+│   ├── css/
+│   │   └── style.css
+│   ├── index.php
+│   ├── login.php
+│   ├── my-trips.php
+│   ├── profile.php
+│   ├── publish.php
+│   ├── register.php
+│   ├── reservations.php
+│   ├── trip-details.php
+│   └── trips.php
+├── .env.example
+├── .gitignore
+├── Dockerfile
 ├── docker-compose.yml
-├── interface
-│   ├── css
-│   │   └── style.css
-│   ├── index.php
-│   ├── login.php
-│   ├── my-trips.php
-│   ├── profile.php
-│   ├── publish.php
-│   ├── register.php
-│   ├── reservations.php
-│   ├── trip-details.php
-│   └── trips.php
 └── README.md
-
 ```
 
-## 👨‍💻 Réalisation
+## Réalisation
 
 Projet réalisé dans le cadre de la formation **YouCode**.
 
-**Technologies principales :** PHP, MySQL, HTML, CSS et JavaScript.
----
+**Technologies principales :** PHP, MySQL, HTML, CSS et Docker.
