@@ -1,10 +1,10 @@
 <?php
-
   session_start();
   if(!isset($_SESSION["user_id"])){
     header("LOcation: login.php");
     exit;
   }
+  $alter = "";
   require_once "../config/connexion.php";
   $sql = "SELECT * FROM users WHERE id = ?";
 
@@ -23,7 +23,9 @@
     $sql = "UPDATE users SET name = ?, email = ? where id = ?; ";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("ssi", $name, $email, $user_id);
-    $stmt->execute();
+    if($stmt->execute()){
+      $alter = "modification success.";
+    }
   }
 ?>
 
@@ -70,7 +72,7 @@
           </div>
         </div>
 
-        <div id="profile-alert" class="alert"></div>
+        <div id="profile-alert" class="alert" style="display: <?= !empty($alter)? 'block' : 'none'?>;"><?= htmlspecialchars($alter) ?></div>
 
         <form id="profile-form" action="profile.php" method="POST">
           <div class="form-row">

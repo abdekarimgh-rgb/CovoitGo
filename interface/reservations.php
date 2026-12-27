@@ -1,4 +1,3 @@
-
 <?php  
   session_start();
   if(!$_SESSION["user_id"]){
@@ -8,13 +7,15 @@
 
   require_once "../config/connexion.php";
 
-  $sql = "SELECT users.name, trips.departure_city, trips.arrival_city, trips.price, reservations.reservation_date , reservations.id, reservations.trip_id, reservations.status, reservations.seats_reserved 
+  $sql = "SELECT drivers.name AS driver_name, users.name AS passager, trips.departure_city, trips.arrival_city, trips.price, reservations.reservation_date , reservations.id AS reservation_id, reservations.trip_id, reservations.status, reservations.seats_reserved 
   from reservations 
-  inner join users 
-  on user_id = users.id 
-  inner join trips 
-  on trip_id = trips.id 
-  where user_id = ?;";
+  INNER JOIN trips
+  ON reservations.trip_id = trips.id
+  INNER JOIN users AS drivers
+  ON trips.driver_id = drivers.id
+  INNER JOIN users
+  ON reservations.user_id = users.id
+  WHERE users.id = ?;";
 
   $passager_id = $_SESSION["user_id"];
 
@@ -24,6 +25,18 @@
   $result = $stmt->get_result();
   
   
+
+  if($_SERVER["REQUEST_METHOD"] === "POST"){
+    $reservation_id = (int) $_POST["reservation_id"];
+    $sql = "DELETE FROM reservations 
+            WHERE id = ?";
+    
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $reservation_id);
+    $stmt->execute();
+    header("Location: reservations.php?annuler=1");
+    exit;
+  }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -73,17 +86,17 @@
               </div>
               <div class="trip-meta">
                 <span>📅 <?= htmlspecialchars(date("d/m/Y", strtotime($reservations["reservation_date"]))) ?> à <?= htmlspecialchars(date("H:i", strtotime($reservations["reservation_date"]))) ?></span>
-                <span>👤 Conducteur : <?= htmlspecialchars($reservations["name"]) ?></span>
+                <span>👤 Conducteur : <?= htmlspecialchars($reservations["driver_name"]) ?></span>
                 <span>💺 <?= htmlspecialchars($reservations["seats_reserved"]) ?> place réservée</span>
               </div>
             </div>
             <div class="trip-side">
               <div class="trip-price"><?= htmlspecialchars($reservations["price"]) ?> DH</div>
               <div style="display:flex; gap:8px;">
-                <a href="trip-details.php?id=<?= htmlspecialchars($reservations["trip_id"]) ?>&Conducteur=<?= htmlspecialchars($reservations["name"]) ?>" class="btn btn-outline btn-sm">Détails</a>
-                <form action="cancel-reservation.php" method="POST" style="display:inline;">
-                  <input type="hidden" name="reservation_id" value="101" />
-                  <button type="submit" class="btn btn-danger btn-sm">Annuler</button>
+                <a href="trip-details.php?id=<?= htmlspecialchars($reservations["trip_id"]) ?>&Conducteur=<?= htmlspecialchars($reservations["driver_name"])?>&reserved=1" class="btn btn-outline btn-sm">Détails</a>
+                <form action="reservations.php" method="POST" style="display:inline;">
+                  <input type="hidden" name="reservation_id" value="<?= htmlspecialchars($reservations['reservation_id']) ?>" />
+                  <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Voulez vous annuler la reservations?')">Annuler</button>
                 </form>
               </div>
             </div>

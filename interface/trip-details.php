@@ -131,10 +131,11 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
                   <label for="booking-seats">Nombre de places</label>
                   <input type="number" id="booking-seats" name="seats" class="form-control" min="1" max="3" required />
                 </div>
-                <?php if($user_id !== $trip['driver_id']): ?>
+                <?php if($user_id !== $trip['driver_id'] && empty($_GET["reserved"] ?? 0)): ?>
                 <button type="submit" class="btn btn-primary btn-block">
                   Réserver (<?= htmlspecialchars($trip["price"]) ?> DH / place)
                 </button>
+                
                 <?php endif ?>
               </form>
             </div>

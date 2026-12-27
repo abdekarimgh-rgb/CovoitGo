@@ -7,7 +7,7 @@ if(empty($_SESSION["user_id"])){
   header("Location: login.php");
   exit;
 }
-
+$alert = "";
 $id = $_SESSION["user_id"];
 
 $sql = "select users.name, trips.* from trips inner join users on trips.driver_id = users.id where driver_id = $id;";
@@ -27,8 +27,9 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
   $stmt->bind_param("ii", $tripid, $user_id);
 
   if($stmt->execute()){
-    echo "annelation termine:";
+    $alert = "annelation termine:";
     header("location: my-trips.php");
+    exit;
   } else{
     echo $stmt->error;
   }
@@ -66,13 +67,13 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <h1>Mes trajets publiés</h1>
         <p>Gérez vos annonces en tant que conducteur.</p>
       </div>
-      <a href="publish.php" class="btn btn-primary">+ Nouveau trajet</a>
+      <a href="publish.php?action=ajoute" class="btn btn-primary">+ Nouveau trajet</a>
     </div>
   </section>
 
   <main class="section">
     <div class="container">
-      <div id="my-trips-alert" class="alert"></div>
+      <div id="my-trips-alert" class="alert" style="display: <?= !empty($alert)? 'block' : 'none' ?>;"><?= $alert ?></div>
       <div id="my-trips-container" class="trips-list">
           <?php while($myTrips = $result->fetch_assoc()): ?>
             

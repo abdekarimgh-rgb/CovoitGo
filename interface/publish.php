@@ -34,7 +34,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
   
 
   if(!isset($_GET["id"])){
-    echo "insert";
+    //echo "insert";
     $sql = "INSERT INTO trips(driver_id, departure_city, arrival_city, trip_date, trip_time, price, available_seats)
           VALUES (?,?,?,?,?,?,?)";
 
@@ -52,7 +52,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     }
   }
   else{
-      echo "update";
+      //echo "update";
   
     $sqlmodifier = "UPDATE trips SET 
         departure_city = ?,
@@ -119,26 +119,26 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <div id="publish-alert" class="alert" style="display: block">Error: ajoute un trajet echue.</div>
             <?php endif; ?>
 
-        <form id="publish-form" action="publish.php?<?= isset($_GET["id"])? "?id=". htmlspecialchars((int)$_GET["id"]) : ""?>" method="POST">
+        <form id="publish-form" action="publish.php<?= isset($_GET["id"])? "?id=". htmlspecialchars((int)$_GET["id"]) : ""?>" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label for="pub-departure">Ville de départ</label>
-              <input type="text" id="pub-departure" name="departure" class="form-control" value="<?= htmlspecialchars($trip["departure_city"]) ?>" placeholder="Ex : Rabat" required />
+              <input type="text" id="pub-departure" name="departure" class="form-control" value="<?= htmlspecialchars($trip["departure_city"] ?? "")  ?>" placeholder="Ex : Rabat" required />
             </div>
             <div class="form-group">
               <label for="pub-arrival">Ville d'arrivée</label>
-              <input type="text" id="pub-arrival" name="arrival" class="form-control" value="<?= htmlspecialchars($trip["arrival_city"]) ?>" placeholder="Ex : Casablanca" required />
+              <input type="text" id="pub-arrival" name="arrival" class="form-control" value="<?= htmlspecialchars($trip["arrival_city"] ?? "") ?>" placeholder="Ex : Casablanca" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="pub-date">Date de départ</label>
-              <input type="date" id="pub-date" name="date" class="form-control" value="<?= htmlspecialchars($trip['trip_date']) ?>" required />
+              <input type="date" id="pub-date" name="date" class="form-control" value="<?= htmlspecialchars($trip['trip_date'] ?? "") ?>" required />
             </div>
             <div class="form-group">
               <label for="pub-time">Heure de départ</label>
-              <input type="time" id="pub-time" name="time" class="form-control" value="<?= htmlspecialchars($trip['trip_time']) ?>" required />
+              <input type="time" id="pub-time" name="time" class="form-control" value="<?= htmlspecialchars($trip['trip_time']  ?? "") ?>" required />
             </div>
           </div>
 

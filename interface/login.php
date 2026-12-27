@@ -2,11 +2,11 @@
 
 session_start();
 
-if($_SESSION["user_id"]){
+if(isset($_SESSION["user_id"])){
   session_unset();
   session_destroy();
 }
-
+$error = "";
 if($_SERVER["REQUEST_METHOD"] === "POST"){
 require_once "../config/connexion.php";
 
@@ -14,7 +14,7 @@ $email = $_POST["email"] ?? '';
 $password = $_POST["password"] ?? '';
 
 if(empty($email) || empty($password)){
-  echo "Email et password sont obligatoire";
+  $error=  "Email et password sont obligatoire";
   exit;
 }
 
@@ -26,22 +26,23 @@ $stmt->execute();
 
 $result = $stmt->get_result();
 
-if($result->num_rows === 1){
-  $user = $result->fetch_assoc();
-  if(password_verify($password, $user["password"])){
 
-    $_SESSION["user_id"] = $user["id"];
-    $_SESSION["user_name"] = $user["name"];
+  if($result->num_rows === 1){
+    $user = $result->fetch_assoc();
+    if(password_verify($password, $user["password"])){
 
-    header("Location: index.php");
+      $_SESSION["user_id"] = $user["id"];
+      $_SESSION["user_name"] = $user["name"];
 
-    
-    echo "connexion reussie.";
-  } else {
-    echo "passeord incorrect";
-  }
+      header("Location: index.php");
+      exit;
+      
+      echo "connexion reussie.";
+    } else {
+      $error = "passeord incorrect";
+    }
   }else{
-    echo "email introvable";
+    $error = "email introvable";
   }
 }
 ?>
@@ -76,7 +77,7 @@ if($result->num_rows === 1){
         <h1 style="margin-bottom:6px;">Connexion</h1>
         <p style="color:var(--text-muted); margin-bottom:20px;">Accédez à vos trajets et réservations.</p>
 
-        <div id="login-alert" class="alert"></div>
+        <div id="login-alert" class="alert" style="display: <?= !empty($error)? 'block' : 'none' ?>;"><?= htmlspecialchars($error)?></div>
 
         <form id="login-form" action="login.php" method="POST">
           <div class="form-group">
