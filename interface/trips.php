@@ -31,14 +31,12 @@ require_once "../config/connexion.php";
         <li><a href="reservations.php">Réservations</a></li>
         <li><a href="profile.php">Profil</a></li>
       </ul>
+      <?php if(!empty($_SESSION["user_id"])): ?>
       <div class="nav-actions">
-        <?php if(!empty($_SESSION["user_id"])): ?>
         <a href="login.php" class="btn btn-outline btn-sm">Connexion</a>
-        <?php endif; ?>
-        <?php if(!empty($_SESSION["user_id"])): ?>
         <a href="register.php" class="btn btn-primary btn-sm">Inscription</a>
-        <?php endif; ?>
       </div>
+       <?php endif; ?>
     </div>
   </header>
 

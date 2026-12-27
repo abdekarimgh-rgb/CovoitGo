@@ -11,7 +11,7 @@ $env = parse_ini_file( __DIR__ . "/../.env");
 
  try{
 
-    $conn = new mysqli($host, $user, $pass, $dbname, $port);
+    $conn = new mysqli($host, $user, $pass, $dbname, (int)$port);
 
  } catch(mysqli_sql_exception $error){
 

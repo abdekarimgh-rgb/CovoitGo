@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    container_name: covoitgo-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./interface:/var/www/html
+      - ./config:/var/www/config
+      - ./.env:/var/www/.env:ro
+    depends_on:
+      - db
+  db:
+    image: mysql:8.4
+    container_name: covoitgo-db
+    restart: always
+    environment:
+       MYSQL_DATABASE: ${DB_NAME}
+       MYSQL_USER: ${DB_USER}
+       MYSQL_PASSWORD: ${DB_PASSWORD}
+       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/base.sql:/docker-entrypoint-initdb.d/base.sql:ro
+
+
+volumes:
+  mysql_data:

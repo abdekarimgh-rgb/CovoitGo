@@ -1,12 +1,12 @@
-# 🚗 CovoitGo – Application de covoiturage
+#  CovoitGo – Application de covoiturage
 
-## 📌 Présentation du projet
+##  Présentation du projet
 
 **CovoitGo** est une application web de covoiturage qui permet aux utilisateurs de publier des trajets, rechercher des destinations et réserver des places disponibles.
 
 L'objectif est de faciliter le partage des déplacements et de proposer une solution pratique pour organiser les trajets entre conducteurs et passagers.
 
-## ✨ Fonctionnalités principales
+##  Fonctionnalités principales
 
 - Inscription et connexion des utilisateurs.
 - Gestion des sessions utilisateurs.
@@ -16,34 +16,33 @@ L'objectif est de faciliter le partage des déplacements et de proposer une solu
 - Réservation de places.
 - Consultation des trajets publiés et des réservations.
 
-## 🛠️ Technologies utilisées
+##  Technologies utilisées
 
 | Technologie | Utilisation |
 |---|---|
 | HTML5 | Structure des pages |
 | CSS3 | Mise en forme et design |
-| JavaScript | Interactivité |
 | PHP | Traitement côté serveur |
 | MySQL | Gestion de la base de données |
 | MySQLi | Connexion et interaction avec MySQL |
 | Docker | Environnement de développement |
 | Git & GitHub | Gestion du code source |
 
-## 📊 Diagrammes
+##  Diagrammes
 
 ### Diagramme de cas d'utilisation
 
 Ce diagramme présente les différents acteurs de l'application et les fonctionnalités auxquelles ils peuvent accéder.
 
-![Use Case Diagram](diagrams/use-case.png)
+![Use Case Diagram](diagrams/UML.png)
 
 ### Diagramme Entité-Association (ERD)
 
 Ce diagramme représente la structure de la base de données, les tables, leurs attributs et les relations entre elles.
 
-![ERD](diagrams/erd.png)
+![ERD](diagrams/ERD.png)
 
-## 🗄️ Structure de la base de données
+##  Structure de la base de données
 
 La base de données s'appelle `covoitgo`.
 
@@ -54,7 +53,7 @@ Elle contient les tables suivantes :
 - **reservations** : gestion des réservations.
 - **avis** : évaluations et commentaires des utilisateurs (si cette table est intégrée au schéma final).
 
-## ⚙️ Installation et lancement avec Docker Compose
+##  Installation et lancement avec Docker Compose
 
 ### Prérequis
 
@@ -108,8 +107,7 @@ Les comptes suivants permettent de tester les fonctionnalités de l'application.
 
 | Rôle | Email | Mot de passe |
 |---|---|---|
-| Conducteur | [Email de test] | [Mot de passe] |
-| Passager | [Email de test] | [Mot de passe] |
+| user | [Email de test] | [Mot de passe] |
 
 *Remplacer ces informations par les comptes réellement créés dans `seed.sql`.*
 
@@ -117,37 +115,33 @@ Les comptes suivants permettent de tester les fonctionnalités de l'application.
 
 ```text
 CovoitGo/
-│
-├── config/
-├── interface/
-├── database/
-│   ├── schema.sql
-│   ├── seed.sql
-│   └── queries.sql
-│
-├── diagrams/
-│   ├── use-case.png
-│   └── erd.png
-│
-├── screenshots/
-├── docs/
-│   └── sprint-iv-documentation.md
-│
+├── config
+│   └── connexion.php
+├── database
+│   └── base.sql
+├── diagrams
+│   ├── ERD.png
+│   └── UML.png
 ├── docker-compose.yml
-├── README.md
-└── .gitignore
+├── interface
+│   ├── css
+│   │   └── style.css
+│   ├── index.php
+│   ├── login.php
+│   ├── my-trips.php
+│   ├── profile.php
+│   ├── publish.php
+│   ├── register.php
+│   ├── reservations.php
+│   ├── trip-details.php
+│   └── trips.php
+└── README.md
+
 ```
-
-## 📸 Captures d'écran
-
-Les captures d'écran de l'application sont disponibles dans le dossier `screenshots/`.
 
 ## 👨‍💻 Réalisation
 
 Projet réalisé dans le cadre de la formation **YouCode**.
 
 **Technologies principales :** PHP, MySQL, HTML, CSS et JavaScript.
-
 ---
-
-© 2026 CovoitGo – Tous droits réservés.

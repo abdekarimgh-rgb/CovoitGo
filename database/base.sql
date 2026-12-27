@@ -1,5 +1,5 @@
 
-create database covoitgo;
+create database IF NOT EXISTS covoitgo;
 
 use covoitgo;
 
@@ -46,8 +46,6 @@ VALUES
 ('Youssef', 'youssef@gmail.com', 'hash789');
 
 
-DESCRIBE trips;
-
 INSERT INTO trips (
     driver_id,
     departure_city, 
@@ -81,20 +79,3 @@ VALUES
 (3, 2, 2, 'pending'),
 (1, 2, 1, 'confirmed'),
 (3, 3, 1, 'pending');
-
-
-SELECT users.name, trips.departure_city, trips.arrival_city, trips.trip_date, trips.trip_time, trips.price, trips.status
-FROM trips INNER JOIN users on driver_id = users.id;
-
-
---RECHRCHER:
-
-SELECT users.name, trips.departure_city, trips.arrival_city, trips.trip_date, trips.trip_time, trips.price, trips.status
-FROM trips 
-INNER JOIN users 
-on driver_id = users.id
-WHERE trips.departure_city = "rabat" and trips.arrival_city = "casablanca";
-
-
-select users.name, trips.* from trips inner join users on trips.driver_id = users.id where driver_id = 10;
-

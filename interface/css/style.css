@@ -1,7 +1,4 @@
-/* =========================================================
-   CovoitGo - Feuille de style principale
-   Identité visuelle : Vert émeraude & Blanc (Minimaliste)
-   ========================================================= */
+
 
 :root {
   --primary: #10b981;
@@ -23,6 +20,7 @@
   --radius: 12px;
   --radius-sm: 8px;
   --max-width: 1180px;
+
 }
 
 * {
@@ -691,5 +689,3 @@ textarea.form-control {
     padding-top: 12px;
   }
 }
-
-
