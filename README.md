@@ -33,17 +33,17 @@ L'objectif est de faciliter le partage des déplacements et de proposer une solu
 
 ## Diagrammes
 
-### Diagramme de cas d'utilisation (Use Case)
+### Diagramme de cas d'utilisation
 
 Ce diagramme présente les différents acteurs de l'application et les fonctionnalités auxquelles ils peuvent accéder.
 
-
+![Use Case Diagram](diagrams/UML.png)
 
 ### Diagramme Entité-Association (ERD)
 
 Ce diagramme représente la structure de la base de données, les tables, leurs attributs et les relations entre elles.
 
-
+![ERD](diagrams/ERD.png)
 
 ## Structure de la base de données
 
